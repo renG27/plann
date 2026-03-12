@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_launch_invoice_wizard" model="ir.actions.act_window">
+        <field name="name">Pilih Kategori Invoice</field>
+        <field name="res_model">import.department.launcher</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_menu_type': 'invoice'}</field>
+    </record>
+
+    <record id="action_launch_unified_wizard" model="ir.actions.act_window">
+        <field name="name">Request VO &amp; LS</field>
+        <field name="res_model">import.department.launcher</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_department_launcher_form"/>
+        <field name="context">{'default_menu_type': 'unified_request'}</field>
+    </record>
+
+    <record id="action_launch_approval_wizard" model="ir.actions.act_window">
+        <field name="name">Pilih Approval</field>
+        <field name="res_model">import.department.launcher</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_menu_type': 'approval'}</field>
+    </record>
+
+    <record id="action_launch_monitoring_wizard" model="ir.actions.act_window">
+        <field name="name">Monitoring Status Dokumen</field>
+        <field name="res_model">import.department.launcher</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_menu_type': 'monitoring'}</field>
+    </record>
+
+    <record id="action_launch_archive_wizard" model="ir.actions.act_window">
+        <field name="name">Berkas Dokumen (Done)</field>
+        <field name="res_model">import.department.launcher</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_menu_type': 'archive'}</field>
+    </record>
+    <record id="action_import_job_pib_recording" model="ir.actions.act_window">
+        <field name="name">Perekaman Data PIB</field>
+        <field name="res_model">import.job</field> <field name="view_mode">tree,form</field>
+        <field name="domain">['|', ('nopen', '=', False), ('nopen', '=', '')]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Semua PIB sudah terekam!
+            </p>
+            <p>
+                Menu ini hanya menampilkan Job Order yang <b>Nomor Pendaftaran (Nopen)</b>-nya masih kosong.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_import_job_billing_payment" model="ir.actions.act_window">
+        <field name="name">Pengajuan Billing (Unpaid)</field>
+        <field name="res_model">import.job</field>
+        <field name="view_mode">tree,form</field>
+        
+        <field name="domain">[('state', '=', 'sent')]</field>
+        
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tidak ada tagihan pending.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_launch_finance_wizard" model="ir.actions.act_window">
+        <field name="name">Monitoring Finance</field>
+        <field name="res_model">import.department.launcher</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_menu_type': 'finance'}</field>
+    </record>
+
+    <record id="action_finance_approve_billing" model="ir.actions.act_window">
+        <field name="name">Approve Billing</field>
+        <field name="res_model">import.job</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', '=', 'billing')]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada billing masuk.
+            </p>
+        </field>
+    </record>
+    <record id="action_open_finance_approve" model="ir.actions.act_window">
+            <field name="name">Approve Billing</field>
+            <field name="res_model">import.finance</field> <field name="view_mode">tree,form</field>
+            <field name="domain">[('state', 'in', ['confirm'])]</field>
+            <field name="context">{'create': False}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tidak ada tagihan yang menunggu approval.
+                </p>
+            </field>
+        </record>
+    <record id="action_launch_logistics_wizard" model="ir.actions.act_window">
+        <field name="name">Logistics Workspace</field>
+        <field name="res_model">import.department.launcher</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_menu_type': 'logistics'}</field>
+    </record>
+
+    <record id="action_ls_submit_final" model="ir.actions.act_window">
+            <field name="name">Submit Final Dokumen</field>
+            <field name="res_model">import.request.ls</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('state', '=', 'approved')]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tidak ada dokumen LS yang menunggu submit (Status: Approved).
+                </p>
+            </field>
+        </record>
+
+    <menuitem id="menu_dept_marketing" 
+                  name="MARKETING DEPARTEMEN" 
+                  parent="menu_import_planning_root" 
+                  sequence="20" 
+                  groups="custom_import_planning.group_planning_marketing"/>
+
+        <menuitem id="menu_mkt_saldo" 
+                  name="1. Monitoring Saldo HS" 
+                  parent="menu_dept_marketing" 
+                  action="action_import_quota_monitoring" 
+                  sequence="1"/>
+
+        <menuitem id="menu_mkt_invoice" 
+                  name="2. Proforma / Commercial Invoice" 
+                  parent="menu_dept_marketing" 
+                  action="action_launch_invoice_wizard" 
+                  sequence="2"/>
+
+        <menuitem id="menu_mkt_req_vols" 
+                  name="3. Request VO/LS" 
+                  parent="menu_dept_marketing" 
+                  action="action_launch_unified_wizard" 
+                  sequence="3"/>
+
+        <menuitem id="menu_import_planning_ls" 
+                  name="4. Status LS"
+                  parent="menu_dept_marketing" 
+                  action="action_import_request_ls" 
+                  sequence="4"/>
+        
+        <menuitem id="menu_mkt_monitoring_bl"
+                  name="5. Monitoring Dokumen LS"
+                  parent="menu_dept_marketing"
+                  action="action_import_monitoring_bl_ready"
+                  sequence="5"/>
+
+        <menuitem id="menu_ls_submit_final"
+                name="6. Submit Final Dokumen"
+                parent="menu_dept_marketing"
+                action="action_ls_submit_final"
+                sequence="6"/>
+        
+        <menuitem id="menu_mkt_monitoring_dokumen_pib"
+                  name="7. Monitoring Dokumen PIB"
+                  parent="menu_dept_marketing"
+                  action="action_import_monitoring_pib"
+                  sequence="7"/>
+                
+
+
+    <menuitem id="menu_dept_import" 
+                  name="IMPORT DEPARTEMEN" 
+                  parent="menu_import_planning_root" 
+                  sequence="30"
+                  groups="custom_import_planning.group_planning_import,custom_import_plb.group_import_staff"/>
+
+        <menuitem id="menu_sub_quota" 
+                  name="1. Perekaman Kuota" 
+                  parent="menu_dept_import"
+                  action="action_import_quota" 
+                  sequence="1"/>
+        
+        <menuitem id="menu_imp_saldo" 
+                  name="1. Monitoring Saldo HS" 
+                  parent="menu_dept_import" 
+                  action="action_import_quota_monitoring" 
+                  sequence="2"/>
+
+        <menuitem id="menu_imp_approval" 
+                  name="3. Approve VO / LS" 
+                  parent="menu_dept_import" 
+                  action="action_launch_approval_wizard" 
+                  sequence="3"/>
+
+        <menuitem id="menu_mkt_archive" 
+                  name="4. Monitoring VO / LS" 
+                  parent="menu_dept_import" 
+                  action="action_launch_archive_wizard" 
+                  sequence="4"/>
+
+        <menuitem id="menu_import_monitoring_bl"
+                  name="5. Monitoring Dokumen (BL Ready)"
+                  parent="menu_dept_import"
+                  action="action_import_monitoring_bl_ready"
+                  sequence="5"/>
+
+        <menuitem id="menu_imp_pib_rec" 
+                  name="6. Perekaman Data PIB" 
+                  parent="menu_dept_import" 
+                  action="action_import_job_pib_recording" 
+                  sequence="6"/>
+
+        <menuitem id="menu_imp_billing_sub" 
+                  name="7. Pengajuan Billing" 
+                  parent="menu_dept_import" 
+                  action="action_import_job_billing_payment" 
+                  sequence="7"/>
+
+        <menuitem id="menu_imp_monitoring_bl"
+                  name="8. Monitoring Dokumen LS"
+                  parent="menu_dept_import"
+                  action="action_import_monitoring_bl_ready"
+                  sequence="10"/>
+        <menuitem id="menu_imp_monitoring_pib"
+                  name="9. Monitoring Dokumen PIB"
+                  parent="menu_dept_import"
+                  action="action_import_monitoring_pib"
+                  sequence="15"/>
+                  
+     <menuitem id="menu_dept_finance" 
+                  name="FINANCE DEPARTEMEN" 
+                  parent="menu_import_planning_root" 
+                  sequence="40"
+                  groups="custom_import_plb.group_import_finance"/>
+
+        <menuitem id="menu_fin_monitoring" 
+                  name="1. Monitoring Status Dokumen PIB" 
+                  parent="menu_dept_finance" 
+                  action="action_launch_finance_wizard" 
+                  sequence="1"/>
+
+        <menuitem id="menu_fin_approve" 
+                  name="2. Approve Billing" 
+                  parent="menu_dept_finance" 
+                  action="action_open_finance_approve" 
+                  sequence="2"/>
+
+    <menuitem id="menu_dept_logistics" 
+                  name="LOGISTIC DEPARTEMEN" 
+                  parent="menu_import_planning_root" 
+                  sequence="50"
+                  groups="custom_import_plb.group_import_warehouse"/>
+
+        <menuitem id="menu_log_workspace" 
+                  name="1. Operasional Logistik" 
+                  parent="menu_dept_logistics" 
+                  action="action_launch_logistics_wizard" 
+                  sequence="1"/>
+
+</odoo>

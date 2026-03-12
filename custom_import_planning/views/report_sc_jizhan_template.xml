@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_sc_jizhan" model="ir.actions.report">
+        <field name="name">Sales Contract (Jizhan Style)</field>
+        <field name="model">import.sales.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_import_planning.report_sc_jizhan_template</field>
+        <field name="report_file">custom_import_planning.report_sc_jizhan_template</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <template id="report_sc_jizhan_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                
+                <div class="page" style="font-family: 'Times New Roman', Times, serif; font-size: 12px; color: black;">
+                    
+                    <div class="text-center" style="margin-bottom: 20px;">
+                        <h2 style="font-weight: bold; margin: 0; text-transform: uppercase;">
+                            <span t-field="o.seller_id.name"/>
+                        </h2>
+                        <div style="font-size: 11px; margin-top: 5px; text-transform: uppercase; width: 80%; margin: 0 auto;">
+                            <span t-field="o.seller_id.address"/>
+                            <span t-if="o.seller_id.city">, <span t-field="o.seller_id.city"/></span>
+                            <span t-if="o.seller_id.country_code_id"> <span t-field="o.seller_id.country_code_id.name"/></span>
+                        </div>
+                        <h3 style="font-weight: bold; margin-top: 20px;">SALES CONTRACT</h3>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+                        <div class="col-7">
+                            <div style="margin-bottom: 10px;">
+                                THE SELLER : <span t-field="o.seller_id.name"/>
+                            </div>
+                            <div>
+                                THE BUYER : <span t-field="o.buyer_id.name"/>
+                                <br/><span t-field="o.buyer_address"/>
+                            </div>
+                        </div>
+                        <div class="col-5 text-right" style="text-align: right;">
+                            <div>YOUR ORDER NO : <span t-field="o.customer_order_ref"/></div>
+                            <div>CONTRACT NO : <span t-field="o.name"/></div>
+                            <div>DATE : <span t-field="o.contract_date" t-options='{"widget": "date", "format": "d-MMM-yy"}'/></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 10px; text-align: justify;">
+                        This contract is made by and between the buyers and the sellers, whereby the buyers agree to buy and the sellers agree to sell the undermentioned commodity according to the terms and conditions stipulated below:
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; border: 1px solid black; margin-bottom: 10px;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid black; height: 35px; text-align: center; font-weight: normal;">
+                                <th style="border-right: 1px solid black; width: 5%;">NO.</th>
+                                <th style="border-right: 1px solid black; width: 40%;">DESCRIPTION OF GOODS</th>
+                                <th style="border-right: 1px solid black; width: 20%;">QUANTITY</th>
+                                <th style="border-right: 1px solid black; width: 10%;">PKGS</th>
+                                <th style="border-right: 1px solid black; width: 10%;">UNIT PRICE(<span t-field="o.valuta_id.name"/>)</th>
+                                <th style="width: 15%;">Amount(<span t-field="o.valuta_id.name"/>)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o.line_ids" t-as="line">
+                                <tr style="height: 60px; vertical-align: middle;">
+                                    <td style="border-right: 1px solid black; text-align: center;">
+                                        <span t-esc="line_index + 1"/>
+                                    </td>
+                                    <td style="border-right: 1px solid black; padding: 5px; text-align: center;">
+                                        <div style="font-weight: bold; text-transform: uppercase;" t-field="line.description_detail"/>
+                                    </td>
+                                    <td style="border-right: 1px solid black; text-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(line.qty)"/> <span t-field="line.uom_id.name"/>
+                                    </td>
+                                    <td style="border-right: 1px solid black; text-align: center;">
+                                        <span t-field="line.pkg_qty"/>
+                                    </td>
+                                    <td style="border-right: 1px solid black; text-align: center;">
+                                        <span t-field="o.valuta_id.name"/>$<span t-esc="'{0:,.3f}'.format(line.price_unit)"/>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        $<span t-esc="'{0:,.2f}'.format(line.amount)"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr style="height: 25px;">
+                                <td colspan="4" style="border-right: 1px solid black;"></td>
+                                <td style="border-right: 1px solid black; text-align: right; padding-right: 5px;">FOB</td>
+                                <td style="text-align: center; border-bottom: 1px solid black;">
+                                    $<span t-esc="'{0:,.2f}'.format(o.amount_fob)"/>
+                                </td>
+                            </tr>
+                            <tr style="height: 25px;">
+                                <td colspan="4" style="border-right: 1px solid black;"></td>
+                                <td style="border-right: 1px solid black; text-align: right; padding-right: 5px;">FREIGHT</td>
+                                <td style="text-align: center; border-bottom: 1px solid black;">
+                                    $<span t-esc="'{0:,.2f}'.format(o.freight)"/>
+                                </td>
+                            </tr>
+                            <tr style="height: 25px; font-weight: bold;">
+                                <td colspan="4" style="border-right: 1px solid black;"></td>
+                                <td style="border-right: 1px solid black; text-align: right; padding-right: 5px;">TOTAL (CNF)</td>
+                                <td style="text-align: center;">
+                                    $<span t-esc="'{0:,.2f}'.format(o.amount_total)"/>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div style="font-size: 11px; margin-bottom: 20px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 25%; font-weight: bold;">TOTAL QUANTITY</td>
+                                <td>
+                                    : <span t-esc="sum(o.line_ids.mapped('qty'))"/> <span t-if="o.line_ids" t-field="o.line_ids[0].uom_id.name"/>
+                                    <br/> <b>(MORE/LESS <span t-field="o.tolerance_percentage"/>% ACCEPTABLE)</b>
+                                </td>
+                            </tr>
+                            <tr><td colspan="2" style="height: 5px;"></td></tr>
+                            <tr>
+                                <td style="font-weight: bold;">TOTAL CONTRACT VALUE</td>
+                                <td>
+                                    : <span t-field="o.valuta_id.name"/> <span t-esc="'{0:,.2f}'.format(o.amount_total)"/>
+                                    <br/> <b>(MORE/LESS <span t-field="o.tolerance_percentage"/>% ACCEPTABLE)</b>
+                                </td>
+                            </tr>
+                            <tr><td colspan="2" style="height: 5px;"></td></tr>
+                            <tr>
+                                <td style="font-weight: bold;">DELIVERY</td>
+                                <td>: <span t-field="o.delivery_text"/></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td style="font-weight: bold;">
+                                    Partial Shipment <span t-if="o.partial_shipment == 'not_allowed'">Not Allowed</span><span t-else="">Allowed</span>
+                                </td>
+                            </tr>
+                            <tr><td colspan="2" style="height: 5px;"></td></tr>
+                            <tr>
+                                <td style="font-weight: bold;">TERMS OF PAYMENT</td>
+                                <td>: <span t-field="o.payment_terms"/></td>
+                            </tr>
+                            <tr><td colspan="2" style="height: 5px;"></td></tr>
+                            <tr>
+                                <td style="font-weight: bold; vertical-align: top;">BANK'S INFORMATION</td>
+                                <td>: <span t-field="o.bank_details"/></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="font-size: 10px; margin-bottom: 20px; text-align: justify;">
+                        All subsequents to the sales contract from the buyer should be mutually agreed by both the buyer and the seller and that the buyer will sign to accept the changes and be responsible for all consequences incurred. And, the changes will only be effective upon the written revision of the sales contract by the seller.
+                        <br/><br/>
+                        <span t-field="o.seller_id.name"/> will, on our behalf, deliver the above ordered goods to your Company in due course.
+                    </div>
+
+                    <div class="row" style="margin-top: 10px;">
+                        
+                        <div class="col-6">
+                            <div>Buyer</div>
+                            <div style="font-weight: bold; text-transform: uppercase;">
+                                <span t-field="o.buyer_id.name"/>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <img t-if="o.buyer_id.image_1920" 
+                                     t-att-src="image_data_uri(o.buyer_id.image_1920)" 
+                                     style="max-height: 80px; max-width: 150px;"/>
+                            </div>
+                        </div>
+
+                        <div class="col-6 text-right" style="text-align: right;">
+                            <div>Seller</div>
+                            <div style="font-weight: bold; text-transform: uppercase;">
+                                <span t-field="o.seller_id.name"/>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <img t-if="o.seller_id.image_1920" 
+                                     t-att-src="image_data_uri(o.seller_id.image_1920)" 
+                                     style="max-height: 100px; transform: rotate(-5deg); opacity: 0.9;"/>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    </div>
+            </t>
+        </t>
+    </template>
+</odoo>

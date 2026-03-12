@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_department_launcher_form" model="ir.ui.view">
+        <field name="name">import.department.launcher.form</field>
+        <field name="model">import.department.launcher</field>
+        <field name="arch" type="xml">
+            <form string="Pilih Kategori">
+                <field name="menu_type" invisible="1"/>
+                
+                <sheet>
+                    <div class="container-fluid text-center">
+                        <div class="mb-4 mt-2">
+                            <h2>Silakan Pilih Kategori Data</h2>
+                            <p class="text-muted">Klik tombol di bawah untuk membuka menu kerja Anda.</p>
+                        </div>
+                        
+                        <hr class="mb-4"/>
+
+                        <div attrs="{'invisible': [('menu_type', '!=', 'unified_request')]}">
+                            
+                            <h4 class="text-uppercase text-muted mb-3">Request VO (Booking)</h4>
+                            <div class="row mb-4">
+                                <div class="col-4 p-2">
+                                    <button name="action_open_vo_all" type="object" 
+                                            class="btn-secondary" icon="fa-list"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Semua VO</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Tampilkan Semua Data</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_vo_partial" type="object" 
+                                            class="btn-primary" icon="fa-adjust"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>VO Partial</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Pengiriman Bertahap</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_vo_non_partial" type="object" 
+                                            class="btn-info" icon="fa-circle"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>VO Non-Partial</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Sekali Kirim</small>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h4 class="text-uppercase text-muted mb-3 mt-2">Request LS (Realisasi)</h4>
+                            <div class="row">
+                                <div class="col-4 p-2">
+                                    <button name="action_open_ls_all" type="object" 
+                                            class="btn-secondary" icon="fa-list"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Semua LS</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Tampilkan Semua Data</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_ls_partial" type="object" 
+                                            class="btn-warning" icon="fa-ship"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>LS Partial</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Dari VO Bertahap</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_ls_non_partial" type="object" 
+                                            class="btn-info" icon="fa-plane"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>LS Non-Partial</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Dari VO Sekali Kirim</small>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div attrs="{'invisible': [('menu_type', '!=', 'invoice')]}" class="text-center">
+                            <div class="row">
+                                <div class="col-4">
+                                    <button name="action_open_invoice_realization" type="object" 
+                                            class="btn btn-primary btn-block p-4"
+                                            icon="fa-cubes">
+                                        <div class="fs-3">Commercial Invoice</div>
+                                        <div><small>Fitur Browse Invoice</small></div>
+                                        <div><small>Fitur Edit Invoice</small></div>
+                                    </button>
+                                </div>
+                                <div class="col-4">
+                                    <button name="action_open_invoice_non_partial" type="object" 
+                                            class="btn btn-info btn-block p-4"
+                                            icon="fa-file-text-o">
+                                        <div class="fs-3">Proforma Invoice Non-Partial</div>
+                                        <div><small>Fitur Create Proforma Invoice</small></div>
+                                        <div><small>Fitur Create Commercial Invoice</small></div>
+                                    </button>
+                                </div>
+                                <div class="col-4">
+                                    <button name="action_open_invoice_master_partial" type="object" 
+                                            class="btn btn-warning btn-block p-4"
+                                            icon="fa-sitemap">
+                                        <div class="fs-3">Proforma Invoice Partial</div>
+                                        <div><small>Fitur Create Proforma Invoice</small></div>
+                                        <div><small>Fitur Create Commercial Invoice</small></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div attrs="{'invisible': [('menu_type', '!=', 'vo')]}">
+                            <div class="row">
+                                <div class="col-4 p-2">
+                                    <button name="action_open_vo_all" type="object" 
+                                            class="btn-secondary" icon="fa-list"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Semua VO</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Tampilkan Semua Data</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_vo_partial" type="object" 
+                                            class="btn-primary" icon="fa-adjust"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>VO Partial</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Pengiriman Bertahap</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_vo_non_partial" type="object" 
+                                            class="btn-info" icon="fa-circle"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>VO Non-Partial</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Sekali Kirim</small>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div attrs="{'invisible': [('menu_type', '!=', 'ls')]}">
+                            <div class="row">
+                                <div class="col-4 p-2">
+                                    <button name="action_open_ls_all" type="object" 
+                                            class="btn-secondary" icon="fa-list"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Semua LS</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Tampilkan Semua Data</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_ls_partial" type="object" 
+                                            class="btn-warning" icon="fa-ship"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>LS Partial</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Dari VO Bertahap</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_ls_non_partial" type="object" 
+                                            class="btn-info" icon="fa-plane"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>LS Non-Partial</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Dari VO Sekali Kirim</small>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div attrs="{'invisible': [('menu_type', '!=', 'approval')]}">
+                            <div class="row justify-content-center">
+                                <div class="col-5 p-2">
+                                    <button name="action_open_validation_vo" type="object" 
+                                            class="btn-warning" icon="fa-check-circle"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Validasi VO</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Request Menunggu Validasi</small>
+                                    </button>
+                                </div>
+                                <div class="col-5 p-2">
+                                    <button name="action_open_approval_vo" type="object" 
+                                            class="btn-warning" icon="fa-check-circle"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Approval VO</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Request Menunggu Approval</small>
+                                    </button>
+                                </div>
+                                <div class="col-5 p-2">
+                                    <button name="action_open_validation_ls" type="object" 
+                                            class="btn-danger" icon="fa-check-circle-o"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Validasi LS</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Shipment Menunggu Validasi</small>
+                                    </button>
+                                </div>
+                                <div class="col-5 p-2">
+                                    <button name="action_open_approval_ls" type="object" 
+                                            class="btn-danger" icon="fa-check-circle-o"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Approval LS</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Shipment Menunggu Approval</small>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div attrs="{'invisible': [('menu_type', 'not in', ['monitoring', 'archive'])]}">
+                            <div class="row justify-content-center">
+                                <div class="col-5 p-2">
+                                    <button name="action_monitor_vo_status" type="object" 
+                                            class="btn-outline-primary" icon="fa-file-text-o"
+                                            attrs="{'invisible': [('menu_type', '=', 'archive')]}"
+                                            style="width: 100%; height: 100px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Monitoring VO</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Status Request</small>
+                                    </button>
+                                    <button name="action_archive_vo_done" type="object" 
+                                            class="btn-outline-success" icon="fa-archive"
+                                            attrs="{'invisible': [('menu_type', '!=', 'archive')]}"
+                                            style="width: 100%; height: 100px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Arsip VO (Selesai)</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Dokumen Closed</small>
+                                    </button>
+                                </div>
+
+                                <div class="col-5 p-2">
+                                    <button name="action_monitor_ls_status" type="object" 
+                                            class="btn-outline-primary" icon="fa-truck"
+                                            attrs="{'invisible': [('menu_type', '=', 'archive')]}"
+                                            style="width: 100%; height: 100px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Monitoring LS</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Status Shipment</small>
+                                    </button>
+                                    <button name="action_archive_ls_done" type="object" 
+                                            class="btn-outline-success" icon="fa-archive"
+                                            attrs="{'invisible': [('menu_type', '!=', 'archive')]}"
+                                            style="width: 100%; height: 100px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Arsip LS (Selesai)</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">Dokumen Closed</small>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center mt-2" 
+                                 attrs="{'invisible': [('menu_type', '=', 'archive')]}">
+                                <div class="col-10 p-2">
+                                    <button name="action_monitor_complete_docs" type="object" 
+                                            class="btn-info" icon="fa-table"
+                                            style="width: 100%; height: 80px; white-space: normal; font-size: 18px;">
+                                        <b>MONITORING DOKUMEN LENGKAP</b><br/>
+                                        <small style="font-weight: normal; font-size: 13px;">(Invoice - VO - LS - BL - Pabean)</small>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div attrs="{'invisible': [('menu_type', '!=', 'finance')]}">
+                            <div class="row justify-content-center">
+                                
+                                <div class="col-5 p-2">
+                                    <button name="action_open_finance_unbilled" type="object" 
+                                            class="btn-warning" icon="fa-exclamation-triangle"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Belum Billing</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">(No BL Ada, Aju Kosong)</small>
+                                    </button>
+                                </div>
+
+                                <div class="col-5 p-2">
+                                    <button name="action_open_finance_paid" type="object" 
+                                            class="btn-success" icon="fa-money"
+                                            style="width: 100%; height: 120px; white-space: normal; font-size: 16px;">
+                                        <br/><b>Sudah Dibayar</b><br/>
+                                        <small style="font-weight: normal; font-size: 12px;">(NTPN Terisi)</small>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div attrs="{'invisible': [('menu_type', '!=', 'logistics')]}">
+                            
+                            <div class="row justify-content-center mb-3">
+                                <div class="col-8 p-2">
+                                    <button name="action_open_logistics_destination" type="object" 
+                                            class="btn-secondary" icon="fa-map-marker"
+                                            style="width: 100%; height: 80px; font-size: 16px;">
+                                        <b>1. Rekam Tujuan Pengiriman</b><br/>
+                                        <small>(Job Ready Nopen)</small>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <hr/>
+
+                            <div class="row justify-content-center">
+                                <div class="col-4 p-2">
+                                    <button name="action_open_logistics_gate_out" type="object" 
+                                            class="btn-warning" icon="fa-sign-out"
+                                            style="width: 100%; height: 100px; white-space: normal;">
+                                        <b>2. Gate Out</b><br/>
+                                        <small>(Siap Keluar Port)</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_logistics_gate_in" type="object" 
+                                            class="btn-info" icon="fa-sign-in"
+                                            style="width: 100%; height: 100px; white-space: normal;">
+                                        <b>3. Gate In</b><br/>
+                                        <small>(Sampai Gudang)</small>
+                                    </button>
+                                </div>
+                                <div class="col-4 p-2">
+                                    <button name="action_open_logistics_stripping" type="object" 
+                                            class="btn-success" icon="fa-dropbox"
+                                            style="width: 100%; height: 100px; white-space: normal;">
+                                        <b>4. Bongkar</b><br/>
+                                        <small>(Stripping)</small>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </sheet>
+                <footer>
+                    <button string="Tutup Menu" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

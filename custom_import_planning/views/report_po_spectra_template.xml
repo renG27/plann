@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_po_spectra" model="ir.actions.report">
+        <field name="name">PO (Spectra Style)</field>
+        <field name="model">import.purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_import_planning.report_po_spectra_template</field>
+        <field name="report_file">custom_import_planning.report_po_spectra_template</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <template id="report_po_spectra_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                
+                <div class="page" style="font-family: 'Times New Roman', Times, serif; font-size: 13px; color: black;">
+                    
+                    <div class="row" style="margin-bottom: 20px;">
+                        <div class="col-7">
+                            <h2 style="color: #00B0F0; font-weight: bold; margin: 0; text-transform: uppercase;">
+                                <span t-field="o.buyer_id.name"/>
+                            </h2>
+                            <div style="font-size: 12px; margin-top: 5px;">
+                                <span t-field="o.buyer_address"/>
+                            </div>
+                        </div>
+
+                        <div class="col-5">
+                            <div style="text-align: right; color: #00B0F0; font-weight: bold; font-size: 16px; margin-bottom: 5px;">
+                                PURCHASE ORDER
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse; border: 3px solid #00B0F0;">
+                                <tr>
+                                    <td style="border: 3px solid #00B0F0; color: #00B0F0; font-weight: bold; text-align: center; width: 30%;">DATE</td>
+                                    <td style="border: 3px solid #00B0F0; text-align: center;">
+                                        <span t-field="o.date" t-options='{"widget": "date", "format": "dd-MMM-yy"}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 3px solid #00B0F0; color: #00B0F0; font-weight: bold; text-align: center;">NUMBER</td>
+                                    <td style="border: 3px solid #00B0F0; text-align: center;">
+                                        <span t-field="o.name"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <div>Supplier</div>
+                        <div style="font-weight: normal; text-transform: uppercase;">
+                            <span t-field="o.supplier_id.name"/>
+                        </div>
+                        <div style="margin-top: 5px; text-transform: uppercase;">
+                            <span t-field="o.supplier_address"/>
+                        </div>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; border: 3px solid #00B0F0; margin-bottom: 5px;">
+                        <thead>
+                            <tr style="height: 30px; text-align: center;">
+                                <th style="border: 3px solid #00B0F0; color: #00B0F0; width: 45%;">SPECIFICATION</th>
+                                <th style="border: 3px solid #00B0F0; color: #00B0F0; width: 20%;" colspan="2">QTY</th>
+                                <th style="border: 3px solid #00B0F0; color: #00B0F0; width: 15%;">UNIT PRICE</th>
+                                <th style="border: 3px solid #00B0F0; color: #00B0F0; width: 20%;">AMOUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o.line_ids" t-as="line">
+                                <tr style="height: 60px; vertical-align: middle;">
+                                    
+                                    <td style="border: 3px solid #00B0F0; text-align: center; padding: 5px;">
+                                        <span t-field="line.description_detail"/>
+                                    </td>
+
+                                    <td style="border: 3px solid #00B0F0; text-align: right; padding-right: 5px; border-right: none; width: 13%;">
+                                        <span t-esc="'{0:,.2f}'.format(line.qty)"/>
+                                    </td>
+                                    <td style="border: 3px solid #00B0F0; text-align: left; padding-left: 5px; border-left: none; width: 7%;">
+                                        <span t-field="line.uom_id.name"/>
+                                    </td>
+
+                                    <td style="border: 3px solid #00B0F0; text-align: center;">
+                                        $<span t-esc="'{0:,.3f}'.format(line.price_unit)"/>
+                                    </td>
+
+                                    <td style="border: 3px solid #00B0F0; text-align: center;">
+                                        $<span t-esc="'{0:,.2f}'.format(line.amount)"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" rowspan="2" style="border: none;"></td> <td style="border: 3px solid #00B0F0; color: #00B0F0; font-weight: bold; text-align: center;">FREIGHT</td>
+                                <td style="border: 3px solid #00B0F0; text-align: center;">
+                                    $<span t-esc="'{0:,.2f}'.format(o.freight)"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border: 3px solid #00B0F0; color: #00B0F0; font-weight: bold; text-align: center;">
+                                    TOTAL <span t-if="o.include_insurance">CIF</span><span t-else="">CNF</span>
+                                </td>
+                                <td style="border: 3px solid #00B0F0; text-align: center; font-weight: bold;">
+                                    $<span t-esc="'{0:,.2f}'.format(o.amount_total)"/>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div class="row">
+                        <div class="col-6"></div> <div class="col-6">
+                            <div style="border: 3px solid #00B0F0;">
+                                <div style="text-align: center; border-bottom: 2px solid #00B0F0; font-size: 12px;">
+                                    Special Instruction :
+                                </div>
+                                <div style="padding: 2px 5px; border-bottom: 2px solid #00B0F0; font-size: 11px;">
+                                    1. Weight : +/- <span t-field="o.tolerance_weight"/>% acceptable
+                                </div>
+                                <div style="padding: 2px 5px; border-bottom: 2px solid #00B0F0; font-size: 11px;">
+                                    2. Quantity : +/- <span t-field="o.tolerance_qty"/>% acceptable
+                                </div>
+                                <div style="padding: 2px 5px; font-size: 11px;">
+                                    3. Delivery : <span t-field="o.delivery_instruction"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top: 30px;">
+                        <div class="col-6">
+                            <div>Buyer</div>
+                            <div style="font-weight: bold; text-transform: uppercase;">
+                                <span t-field="o.buyer_id.name"/>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <img t-if="o.buyer_id.image_1920" 
+                                     t-att-src="image_data_uri(o.buyer_id.image_1920)" 
+                                     style="max-height: 80px; max-width: 150px;"/>
+                            </div>
+                        </div>
+                        <div class="col-6 text-right" style="text-align: right;">
+                            <div>Supplier</div>
+                            <div style="font-weight: bold; text-transform: uppercase;">
+                                <span t-field="o.supplier_id.name"/>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <img t-if="o.supplier_id.image_1920" 
+                                     t-att-src="image_data_uri(o.supplier_id.image_1920)" 
+                                     style="max-height: 100px; transform: rotate(-5deg); opacity: 0.9;"/>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

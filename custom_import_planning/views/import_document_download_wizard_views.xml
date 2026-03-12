@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_import_document_download_wizard_form" model="ir.ui.view">
+        <field name="name">import.document.download.wizard.form</field>
+        <field name="model">import.document.download.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Download Documents">
+                <group>
+                    <field name="mode" widget="radio"/>
+                </group>
+
+                <p class="text-muted" attrs="{'invisible': [('mode', '!=', 'merge')]}">
+                    <i class="fa fa-info-circle"/> Mode Merge hanya memproses file <b>PDF</b>.
+                </p>
+
+                <field name="line_ids">
+                    <tree create="0" edit="0" delete="1">
+                        <field name="source_ref" string="Source"/>
+                        <field name="doc_type" string="Tipe"/>
+                        <field name="doc_no" string="No Dokumen"/> <field name="file_name" string="File Asli"/>
+                        <field name="file_upload" invisible="1"/>
+                    </tree>
+                </field>
+
+                <footer>
+                    <button name="action_download" string="Download Now" type="object" class="btn-primary" icon="fa-download"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_download_wizard_vo" model="ir.actions.act_window">
+        <field name="name">Download Documents</field>
+        <field name="res_model">import.document.download.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_import_request"/>
+        <field name="binding_view_types">list,form</field>
+    </record>
+
+    <record id="action_download_wizard_ls" model="ir.actions.act_window">
+        <field name="name">Download Documents</field>
+        <field name="res_model">import.document.download.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="custom_import_planning.model_import_request_ls"/>
+        <field name="binding_view_types">list,form</field>
+    </record>
+
+</odoo>

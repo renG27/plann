@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_import_purchase_order_search" model="ir.ui.view">
+        <field name="name">import.purchase.order.search</field>
+        <field name="model">import.purchase.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="supplier_id"/>
+                <field name="source_invoice_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_import_purchase_order_form" model="ir.ui.view">
+        <field name="name">import.purchase.order.form</field>
+        <field name="model">import.purchase.order</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Order">
+                <header>
+                    <button name="action_print_dynamic" 
+                            string="Print PO" 
+                            type="object" 
+                            class="oe_highlight" 
+                            icon="fa-print"/>
+                    <button name="action_confirm" string="Lock Order" type="object" class="oe_highlight" states="draft"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Purchase Order No"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. WD.026/SJF/X/2025"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Order Details">
+                            <field name="date"/>
+                            <field name="valuta_id" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="source_invoice_id"/>
+                            <field name="report_format_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+
+                    <separator string="Parties"/>
+                    <group col="2">
+                        <group string="Buyer (Us)">
+                            <field name="buyer_id" options="{'no_create': True}"/>
+                            <field name="buyer_address"/>
+                        </group>
+                        <group string="Supplier (Vendor)">
+                            <field name="supplier_id" options="{'no_create': True}"/>
+                            <field name="supplier_address"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Specification">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="product_id" readonly="1" force_save="1"/>
+                                    <field name="description_detail" string="Specification"/>
+                                    <field name="qty" sum="Total Qty"/>
+                                    <field name="uom_id" readonly="1"/>
+                                    <field name="price_unit" widget="monetary"/>
+                                    <field name="amount" widget="monetary" sum="FOB Total"/>
+                                </tree>
+                            </field>
+
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="amount_fob" widget="monetary" options="{'currency_field': 'valuta_id'}"/>
+                                
+                                <field name="freight" widget="monetary" options="{'currency_field': 'valuta_id'}"/>
+                                
+                                <label for="insurance"/>
+                                <div class="o_row">
+                                    <field name="insurance" widget="monetary" options="{'currency_field': 'valuta_id'}"/>
+                                    <field name="include_insurance" widget="boolean_toggle"/> 
+                                    <span class="text-muted" attrs="{'invisible': [('include_insurance', '=', False)]}">(Included)</span>
+                                </div>
+
+                                <div class="oe_subtotal_footer_separator oe_inline">
+                                    <label for="amount_total" string="TOTAL (CNF)" attrs="{'invisible': [('include_insurance', '=', True)]}"/>
+                                    <label for="amount_total" string="TOTAL (CIF)" attrs="{'invisible': [('include_insurance', '=', False)]}"/>
+                                </div>
+                                <field name="amount_total" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary" options="{'currency_field': 'valuta_id'}"/>
+                            </group>
+                        </page>
+
+                        <page string="Special Instruction">
+                            <group>
+                                <label for="tolerance_qty" string="Quantity Tolerance"/>
+                                <div class="o_row">
+                                    <field name="tolerance_qty" class="oe_inline"/>
+                                    <span>% (More/Less Acceptable)</span>
+                                </div>
+
+                                <label for="tolerance_weight" string="Weight Tolerance"/>
+                                <div class="o_row">
+                                    <field name="tolerance_weight" class="oe_inline"/>
+                                    <span>% (More/Less Acceptable)</span>
+                                </div>
+                                
+                                <field name="delivery_instruction" placeholder="e.g. DEC, 04 2025"/>
+                                <field name="special_instruction" placeholder="Other instructions..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

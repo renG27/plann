@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="view_import_sales_contract_search" model="ir.ui.view">
+        <field name="name">import.sales.contract.search</field>
+        <field name="model">import.sales.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="buyer_id"/>
+                <field name="source_invoice_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_import_sales_contract_form" model="ir.ui.view">
+        <field name="name">import.sales.contract.form</field>
+        <field name="model">import.sales.contract</field>
+        <field name="arch" type="xml">
+            <form string="Sales Contract">
+                <header>
+                    <button name="action_print_dynamic" string="Print SC" type="object" 
+                            class="oe_highlight" icon="fa-print"/>
+                    
+                    <button name="action_confirm" string="Confirm Contract" type="object" 
+                            class="oe_highlight" states="draft"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Contract Info">
+                            <field name="contract_date"/>
+                            <field name="customer_order_ref" placeholder="e.g. WD.026/SJF/X/2025"/>
+                            <field name="valuta_id" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="report_format_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Source">
+                            <field name="source_invoice_id"/>
+                        </group>
+                    </group>
+
+                    <separator string="The Parties"/>
+                    <group col="2">
+                        <group string="The Seller (Vendor)">
+                            <field name="seller_id" options="{'no_create': True}"/>
+                            <field name="seller_address"/>
+                            <field name="seller_signer"/>
+                        </group>
+                        <group string="The Buyer (Kita)">
+                            <field name="buyer_id" options="{'no_create': True}"/>
+                            <field name="buyer_address"/>
+                            <field name="buyer_signer"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Commodity (Goods)">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="product_id" readonly="1" force_save="1"/>
+                                    <field name="description_detail" string="Description"/>
+                                    <field name="qty" sum="Total Qty"/>
+                                    <field name="uom_id" readonly="1"/>
+                                    <field name="pkg_qty" sum="Total Pkgs"/>
+                                    <field name="pkg_type_id"/>
+                                    <field name="price_unit" widget="monetary"/>
+                                    <field name="amount" widget="monetary" sum="Total Value"/>
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="amount_fob" widget="monetary" options="{'currency_field': 'valuta_id'}"/>
+                                <field name="freight" widget="monetary" options="{'currency_field': 'valuta_id'}"/>
+                                
+                                <div class="oe_subtotal_footer_separator oe_inline">
+                                    <label for="amount_total"/>
+                                </div>
+                                <field name="amount_total" nolabel="1" class="oe_subtotal_footer_separator" 
+                                       widget="monetary" options="{'currency_field': 'valuta_id'}"/>
+                                
+                                <label for="tolerance_percentage"/>
+                                <div>
+                                    <field name="tolerance_percentage" class="oe_inline"/> % (More/Less Acceptable)
+                                </div>
+                            </group>
+                        </page>
+
+                        <page string="Terms &amp; Conditions">
+                            <group>
+                                <group string="Delivery">
+                                    <label for="delivery_start_date" string="Delivery Period"/>
+                                    <div class="o_row">
+                                        <field name="delivery_start_date"/>
+                                        <span class="o_form_label mx-3"> - </span>
+                                        <field name="delivery_end_date"/>
+                                    </div>
+                                    <field name="partial_shipment" widget="radio"/>
+                                </group>
+                                <group string="Payment &amp; Bank">
+                                    <field name="payment_terms"/>
+                                    <field name="bank_details" placeholder="Bank Name, Account No, Swift Code..."/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

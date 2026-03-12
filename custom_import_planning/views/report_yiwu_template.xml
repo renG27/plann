@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_packing_list_yiwu" model="ir.actions.report">
+        <field name="name">Packing List (Yiwu Style)</field>
+        <field name="model">import.packing.list</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_import_planning.report_pl_yiwu_template</field>
+        <field name="report_file">custom_import_planning.report_pl_yiwu_template</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <template id="report_pl_yiwu_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+
+                <div class="page" style="font-family: 'Times New Roman', Times, serif; font-size: 13px; color: black;">
+                    <div style="border: 2px solid black; padding: 25px; min-height: 1050px;">
+
+                        <!-- ================= HEADER CENTER ================= -->
+                        <div style="text-align: center;">
+                            <div style="font-size: 26px; font-weight: 900; text-transform: uppercase;">
+                                <span t-field="o.seller_id.name"/>
+                            </div>
+
+                            <div style="margin-top: 6px; font-size: 11px; font-weight: bold; text-transform: uppercase;">
+                                <span t-field="o.seller_id.address"/>
+                                <span t-if="o.seller_id.city">, <span t-field="o.seller_id.city"/></span>
+                                <span t-if="o.seller_id.country_code_id">, <span t-field="o.seller_id.country_code_id.name"/></span>
+                            </div>
+
+                            <div style="margin-top: 20px; font-size: 18px; font-weight: bold; text-decoration: underline;">
+                                PACKING LIST
+                            </div>
+                        </div>
+
+                        <!-- ================= INFO LEFT & RIGHT ================= -->
+                        <table style="width: 100%; margin-top: 30px; font-size: 12px;">
+                            <tr>
+                                <!-- LEFT -->
+                                <td style="width: 50%; vertical-align: top;">
+                                    <div style="font-weight: bold; margin-bottom: 5px;">
+                                        TO <span t-field="o.buyer_id.name"/>
+                                    </div>
+                                    <div style="white-space: pre-line;">
+                                        <span t-field="o.buyer_address"/>
+                                    </div>
+                                </td>
+
+                                <!-- RIGHT -->
+                                <td style="width: 50%; vertical-align: top;">
+                                    <table style="width: 100%; font-weight: bold;">
+                                        <tr>
+                                            <td style="text-align: right; width: 45%;">INVOICE NO :</td>
+                                            <td><span t-field="o.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right;">DATE :</td>
+                                            <td>
+                                                <span t-field="o.date"
+                                                      t-options='{"widget": "date", "format": "MMM dd, yyyy"}'/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right;">DUE DATE :</td>
+                                            <td>
+                                                <span t-esc="(o.date.replace(year=o.date.year + 1)).strftime('%b %d, %Y')"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right;">PORT OF LOADING :</td>
+                                            <td>
+                                                <span t-field="o.loading_port_id.name"/>, CHINA
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right;">TO :</td>
+                                            <td>
+                                                <span t-field="o.discharge_port_id.name"/>, INDONESIA
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- ================= TABLE ================= -->
+                        <table style="width: 100%; border-collapse: collapse; border: 2px solid black; margin-top: 20px;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid black; font-size: 11px; font-weight: bold; text-align: center;">
+                                    <th style="border-right: 2px solid black;">SHIPPING<br/>MARK</th>
+                                    <th style="border-right: 2px solid black;">DESCRIPTION</th>
+                                    <th style="border-right: 2px solid black;">PACKAGES</th>
+                                    <th style="border-right: 2px solid black;">QUANTITY</th>
+                                    <th style="border-right: 2px solid black;">GROSS WEIGHT</th>
+                                    <th style="border-right: 2px solid black;">NET WEIGHT</th>
+                                    <th>MEAS.</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <t t-foreach="o.line_ids" t-as="line">
+                                    <tr style="height: 90px;">
+                                        <td style="border-right: 2px solid black; text-align: center;">
+                                            <span t-field="line.shipping_marks"/>
+                                        </td>
+
+                                        <td style="border-right: 2px solid black; padding: 6px;">
+                                            <div><span t-field="line.product_id.name"/></div>
+                                            <div><span t-field="line.description_detail"/></div>
+                                            <div>HS CODE : <span t-field="line.product_id.hs_code"/></div>
+                                        </td>
+
+                                        <td style="border-right: 2px solid black; text-align: center;">
+                                            <span t-field="line.pkg_qty"/>
+                                        </td>
+
+                                        <td style="border-right: 2px solid black; text-align: center;">
+                                            <span t-esc="'{0:,.2f}'.format(line.qty)"/> <span t-field="line.uom_id.name"/>
+                                        </td>
+
+                                        <td style="border-right: 2px solid black; text-align: center;">
+                                            <span t-esc="'{0:,.2f}'.format(line.gw)"/> KGM
+                                        </td>
+
+                                        <td style="border-right: 2px solid black; text-align: center;">
+                                            <span t-esc="'{0:,.2f}'.format(line.nw)"/> KGM
+                                        </td>
+
+                                        <td style="text-align: center;">
+                                            <span t-esc="'{0:,.2f}'.format(line.meas)"/> CBM
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+
+                            <tfoot>
+                                <tr style="border-top: 2px solid black; font-weight: bold;">
+                                    <td colspan="2" style="border-right: 2px solid black; text-align: center;">TOTAL</td>
+                                    <td style="border-right: 2px solid black; text-align: center;">
+                                        <span t-field="o.total_pkgs"/>
+                                    </td>
+                                    <td style="border-right: 2px solid black; text-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(o.total_qty)"/> MTR
+                                    </td>
+                                    <td style="border-right: 2px solid black; text-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(o.total_gw)"/> KGM
+                                    </td>
+                                    <td style="border-right: 2px solid black; text-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(o.total_nw)"/> KGM
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(o.total_meas)"/> CBM
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <!-- ================= SIGNATURE / STAMP ================= -->
+                        <div style="margin-top: 40px; text-align: right;">
+                            <img t-if="o.seller_id.image_1920"
+                                 t-att-src="image_data_uri(o.seller_id.image_1920)"
+                                 style="max-width: 220px; transform: rotate(-3deg); opacity: 0.9;"/>
+                        </div>
+
+                    </div>
+                </div>
+
+            </t>
+        </t>
+    </template>
+</odoo>

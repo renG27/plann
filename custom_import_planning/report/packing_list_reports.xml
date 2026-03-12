@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_packing_list_default" model="ir.actions.report">
+        <field name="name">Packing List (Standard)</field>
+        <field name="model">import.packing.list</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_import_planning.report_pl_standard_template</field>
+        <field name="report_file">custom_import_planning.report_pl_standard_template</field>
+        <field name="binding_model_id" ref="model_import_packing_list"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_packing_list_japan" model="ir.actions.report">
+        <field name="name">Packing List (Japan Style)</field>
+        <field name="model">import.packing.list</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_import_planning.report_pl_japan_template</field>
+        <field name="report_file">custom_import_planning.report_pl_japan_template</field>
+        <field name="binding_model_id" eval="False"/> 
+    </record>
+</odoo>

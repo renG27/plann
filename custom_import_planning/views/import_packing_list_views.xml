@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_import_packing_list_search" model="ir.ui.view">
+        <field name="name">import.packing.list.search</field>
+        <field name="model">import.packing.list</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="seller_id"/>
+                <field name="buyer_id"/>
+                <field name="source_invoice_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_import_packing_list_form" model="ir.ui.view">
+        <field name="name">import.packing.list.form</field>
+        <field name="model">import.packing.list</field>
+        <field name="arch" type="xml">
+            <form string="Packing List">
+                <header>
+                    <button name="action_confirm" string="Done" type="object" class="oe_highlight" states="draft"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Invoice No"/>
+                        <h1>
+                            <field name="name" placeholder="Invoice No..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Document Info">
+                            <field name="date"/>
+                            <field name="source_invoice_id"/>
+                        </group>
+                        <group string="Logistics">
+                            <field name="loading_port_id" string="From"/>
+                            <field name="discharge_port_id" string="To"/>
+                        </group>
+                    </group>
+
+                    <separator string="Parties"/>
+                    <group col="2">
+                        <group string="FROM (Seller)">
+                            <field name="seller_id" options="{'no_create': True}"/>
+                            <field name="seller_address"/>
+                        </group>
+                        <group string="TO (Buyer)">
+                            <field name="buyer_id" options="{'no_create': True}"/>
+                            <field name="buyer_address"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Goods Detail">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="shipping_marks"/>
+                                    <field name="product_id" invisible="1"/>
+                                    <field name="description_detail" string="Description of Goods"/>
+                                    
+                                    <field name="qty" sum="Total Qty"/>
+                                    <field name="uom_id" string="Unit" optional="show"/>
+                                    
+                                    <field name="pkg_qty" sum="Total Pkgs"/>
+                                    <field name="pkg_type_id" string="Pkg" optional="show"/>
+                                    
+                                    <field name="gw" string="G.W. (KGM)" sum="Total G.W."/>
+                                    <field name="nw" string="N.W. (KGM)" sum="Total N.W."/>
+                                    <field name="meas" string="MEAS (CBM)" sum="Total MEAS"/>
+                                </tree>
+                            </field>
+
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_qty" string="Total Quantity"/>
+                                <field name="total_pkgs"/>
+                                <field name="total_gw"/>
+                                <field name="total_nw"/>
+                                <field name="total_meas"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <record id="view_import_packing_list_form_print" model="ir.ui.view">
+        <field name="name">import.packing.list.form.print</field>
+        <field name="model">import.packing.list</field>
+        <field name="inherit_id" ref="custom_import_planning.view_import_packing_list_form"/>
+        
+        <field name="arch" type="xml">
+            
+            <header position="inside">
+                <button name="action_print_dynamic" string="Print Packing List" 
+                        type="object" class="oe_highlight" icon="fa-print"/>
+            </header>
+
+            <field name="date" position="after">
+                <field name="report_format_id" options="{'no_create': True}"/>
+            </field>
+
+        </field> 
+
+    </record>
+</odoo>

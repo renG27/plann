@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_invoice_sujun" model="ir.actions.report">
+        <field name="name">Invoice (Sujun Landscape)</field>
+        <field name="model">import.summary.invoice</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_import_planning.report_invoice_sujun_template</field>
+        <field name="report_file">custom_import_planning.report_invoice_sujun_template</field>
+        <field name="binding_model_id" eval="False"/>
+        <field name="paperformat_id" ref="custom_import_planning.paperformat_import_landscape_a4"/>
+    </record>
+
+    <template id="report_invoice_sujun_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                
+                <div class="page" style="font-family: 'Times New Roman', Times, serif; font-size: 13px; color: black; line-height: 1.3;">
+                    
+                    <div style="width: 100%; padding: 10px;">
+
+                        <div class="text-center" style="margin-bottom: 20px;">
+                            <h2 style="font-weight: normal; margin: 0; font-size: 20px;">江苏苏骏纺织有限公司</h2>
+                            
+                            <h1 style="font-weight: bold; margin: 5px 0; font-size: 24px; text-transform: uppercase;">
+                                <span t-field="o.seller_id.name"/>
+                            </h1>
+
+                            <div style="font-size: 11px; margin-bottom: 5px;">
+                                Address : <span t-field="o.seller_id.address"/>
+                                <span t-if="o.seller_id.city">, <span t-field="o.seller_id.city"/></span>
+                                <span t-if="o.seller_id.country_code_id">, <span t-field="o.seller_id.country_code_id.name"/></span>
+                            </div>
+                            <div style="font-size: 11px;">
+                                <span t-if="o.seller_id.phone">TEL : <span t-field="o.seller_id.phone"/></span>
+                            </div>
+
+                            <h3 style="font-weight: bold; text-decoration: underline; margin-top: 20px; font-size: 18px;">INVOICE</h3>
+                        </div>
+
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-8">
+                                <div style="font-weight: bold;">To:</div>
+                                <div style="font-weight: bold; text-transform: uppercase;">
+                                    <span t-field="o.buyer_id.name"/>
+                                </div>
+                                <div style="text-transform: uppercase; white-space: pre-line;">
+                                    <span t-field="o.buyer_address"/>
+                                </div>
+                                <div>
+                                    <span t-if="o.buyer_id.phone">PHONE : <span t-field="o.buyer_id.phone"/></span>
+                                </div>
+                                <div style="font-weight: bold;">
+                                    TAX ID : <span t-field="o.buyer_id.npwp"/>
+                                </div>
+                            </div>
+
+                            <div class="col-4 text-right">
+                                <table style="width: 100%; font-weight: bold;">
+                                    <tr>
+                                        <td style="text-align: right; width: 40%;">Invoice No :</td>
+                                        <td style="text-align: left; padding-left: 10px;"><span t-field="o.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: right;">Date :</td>
+                                        <td style="text-align: left; padding-left: 10px;">
+                                            <span t-field="o.date" t-options='{"widget": "date", "format": "MMM dd, yyyy"}'/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="text-center" style="font-weight: bold; margin-bottom: 10px; text-transform: uppercase; font-size: 12px;">
+                            SHIPPED FROM <span t-field="o.loading_port_id.name"/>, CHINA TO <span t-field="o.discharge_port_id.name"/>, INDONESIA
+                        </div>
+
+                        <table style="width: 100%; border-collapse: collapse; border: 2px solid black;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid black; height: 35px; text-align: center; font-size: 12px;">
+                                    <th style="border-right: 1px solid black; width: 40%;">Description</th>
+                                    <th style="border-right: 1px solid black; width: 20%;">Quantity</th>
+                                    <th style="border-right: 1px solid black; width: 20%;">Unit price</th>
+                                    <th style="width: 20%;">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.line_ids" t-as="line">
+                                    <tr style="height: 80px; vertical-align: middle; font-size: 12px;">
+                                        
+                                        <td style="border-right: 1px solid black; text-align: center; padding: 5px;">
+                                            <div style="font-weight: bold;">
+                                                <span t-field="line.product_id.name"/>
+                                            </div>
+                                            <div t-if="line.description_detail" style="font-size: 11px;">
+                                                (<span t-field="line.description_detail"/>)
+                                            </div>
+                                            <div style="margin-top: 5px;">
+                                                HS CODE : <span t-field="line.product_id.hs_code"/>
+                                            </div>
+                                        </td>
+
+                                        <td style="border-right: 1px solid black; text-align: center;">
+                                            <span t-esc="'{0:,.2f}'.format(line.qty)"/> <span t-field="line.uom_id.name"/>
+                                        </td>
+
+                                        <td style="border-right: 1px solid black; text-align: center;">
+                                            $<span t-esc="'{0:,.2f}'.format(line.price_unit)"/>
+                                        </td>
+
+                                        <td style="text-align: center;">
+                                            $<span t-esc="'{0:,.2f}'.format(line.amount)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+
+                            <tfoot>
+                                <tr style="border-top: 2px solid black; height: 30px; font-weight: bold;">
+                                    <td colspan="2" style="border-right: 1px solid black;"></td>
+                                    <td style="border-right: 1px solid black; text-align: center;">Total Fob</td>
+                                    <td style="text-align: center;">
+                                        $<span t-esc="'{0:,.2f}'.format(o.amount_fob)"/>
+                                    </td>
+                                </tr>
+                                
+                                <tr style="border-top: 1px solid black; height: 30px; font-weight: bold;">
+                                    <td colspan="2" style="border-right: 1px solid black;"></td>
+                                    <td style="border-right: 1px solid black; text-align: center;">Freight</td>
+                                    <td style="text-align: center;">
+                                        $<span t-esc="'{0:,.2f}'.format(o.freight)"/>
+                                    </td>
+                                </tr>
+
+                                <tr style="border-top: 1px solid black; height: 30px; font-weight: bold;">
+                                    <td colspan="2" style="border-right: 1px solid black;"></td>
+                                    <td style="border-right: 1px solid black; text-align: center;">
+                                        Total <span t-if="o.include_insurance">CIF</span><span t-else="">CNF</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        $<span t-esc="'{0:,.2f}'.format(o.amount_total)"/>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div style="position: absolute; bottom: 50px; right: 50px; width: 200px; text-align: center;">
+                             <img t-if="o.seller_id.image_1920" 
+                                  t-att-src="image_data_uri(o.seller_id.image_1920)" 
+                                  style="max-width: 100%; opacity: 0.8;"/>
+                        </div>
+
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
